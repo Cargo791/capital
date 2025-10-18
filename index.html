@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crestpoint Capital — Empowering Global Investments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crestNavy: '#0a2342',
+            crestDeep: '#071232'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Crestpoint Capital — Trusted capital growth solutions for modern investors.">
+
+  <style>
+    html,body { height: 100%; }
+  h1, h2, h3 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+}
+
+body, p, a, li {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
+
+
+    .opay {
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.manrope{
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+    #preloader {
+  transition: opacity 0.8s ease;
+}
+    .hero-media { min-height: 280px; max-height: 520px; object-fit: cover; }
+    /* fade-in utilities (small additions to Tailwind) */
+    .fade-in { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="antialiased text-slate-200 bg-slate-900">
+<!-- Circular Preloader -->
+<div id="preloader" class="fixed inset-0 bg-[#0a2342] flex flex-col items-center justify-center z-[9999] transition-opacity duration-700">
+  <div class="relative w-32 h-32 flex items-center justify-center">
+    <!-- Circular track -->
+    <svg class="absolute w-full h-full rotate-[-90deg]" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" stroke="#1e3a8a" stroke-width="8" fill="none" />
+      <circle id="progress-circle" cx="50" cy="50" r="45" stroke="url(#grad1)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" />
+      <defs>
+        <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#007BFF" />
+          <stop offset="100%" stop-color="#00C9FF" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <!-- Counter text -->
+    <div id="progress-text" class="text-3xl font-bold text-white">0%</div>
+  </div>
+  <p class="text-slate-300 mt-4 font-medium tracking-wide">Loading...</p>
+</div>
+
+  <!-- Header / Nav -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 bg-crestNavy/95 backdrop-blur-md rounded-b-xl shadow-md px-4">
+        <div class="flex items-center gap-3">
+          <a href="#" class="flex items-center">
+            <img src="./logo.jpg" alt="Crestpoint Capital" class="h-10 w-auto rounded-full object-cover border border-slate-700/40" />
+          </a>
+          <span class="opay text-white font-semibold ml-2 hidden sm:block">Crestpoint Capital</span>
+        </div>
+
+        <div class="hidden lg:flex lg:items-center lg:gap-8">
+          <a href="#about" class="text-sm font-medium hover:text-slate-300">About</a>
+          <a href="#plans" class="text-sm font-medium hover:text-slate-300">Plans</a>
+          <a href="#crypto" class="text-sm font-medium hover:text-slate-300">Markets</a>
+          <a href="#testimonials" class="text-sm font-medium hover:text-slate-300">Testimonials</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-block rounded-full bg-gradient-to-r from-crestNavy to-crestDeep px-4 py-2 text-sm font-semibold text-white shadow hover:opacity-95">Login /Sign In</a>
+          <button id="nav-toggle" class="inline-flex items-center justify-center rounded-md p-2 text-slate-200 hover:bg-white/5 lg:hidden" aria-label="Toggle menu">
+            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="lg:hidden hidden mt-2">
+        <div class="rounded-lg bg-slate-800/80 backdrop-blur p-4 space-y-3">
+          <a href="#about" class="block font-medium">About</a>
+          <a href="#plans" class="block font-medium">Plans</a>
+          <a href="#crypto" class="block font-medium">Markets</a>
+          <a href="#testimonials" class="block font-medium">Testimonials</a>
+          <a href="#contact" class="block mt-2 rounded-full bg-gradient-to-r from-crestNavy to-crestDeep px-4 py-2 text-center text-white font-semibold">Sign In</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="bg-[linear-gradient(180deg,#0a2342_0%,#071232_100%)]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center py-20">
+            <!-- left -->
+            <div class="text-left fade-in" data-animate>
+              <p class="inline-block rounded-full bg-white/5 px-3 py-1 text-xs font-medium mb-4">Trusted • Regulated • Performance</p>
+              <h1 class="manrope text-4xl sm:text-5xl font-extrabold text-white leading-tight">Empowering Global Investments</h1>
+              <p class="mt-6 text-lg text-slate-200 max-w-xl">Crestpoint Capital provides institutional-grade tools and personalized investment strategies — secure capital growth with transparent fees and expert execution.</p>
+              <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <a href="#plans" class="rounded-md bg-gradient-to-r from-crestNavy to-crestDeep px-6 py-3 text-sm font-semibold text-white shadow">Start Investing</a>
+                <a href="#about" class="rounded-md border border-white/10 px-6 py-3 text-sm font-medium text-white/90 hover:bg-white/5">About Crestpoint</a>
+              </div>
+            </div>
+
+       <div class="relative h-[420px] lg:h-[520px] rounded-2xl overflow-hidden shadow-xl w-full">
+  <img src="./bb.png"
+       alt="Bitcoin Logo"
+       class="absolute inset-0 w-full h-full object-cover object-center opacity-40 scale-105 saturate-150 contrast-125">
+  <div class="absolute inset-0 bg-gradient-to-t from-crestDeep/40 to-transparent"></div>
+</div>
+
+
+
+                <!-- you can place a small badge over the image if wanted -->
+                <div class="inline-flex items-center gap-2 rounded-full bg-white/6 px-3 py-1 text-xs text-slate-200">BTC • Brand</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="fade-in" data-animate>
+          <h2 class="text-2xl font-bold text-white">About Crestpoint Capital</h2>
+          <p class="mt-4 text-slate-300 max-w-xl">We combine algorithmic insights with human expertise to manage and grow client capital. Our platform offers diversified strategies across crypto, FX and equities while prioritizing security, compliance and transparency.</p>
+
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-start gap-3">
+              <svg class="h-6 w-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="text-slate-300">Institutional risk controls and 24/7 monitoring</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="h-6 w-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="text-slate-300">Transparent pricing and fast withdrawals</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="h-6 w-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="text-slate-300">Dedicated support & tailored strategies</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-gradient-to-b from-white/5 to-white/3 p-6 fade-in" data-animate>
+            <h3 class="text-lg font-semibold text-white">Our Philosophy</h3>
+            <p class="mt-3 text-slate-300 text-sm">Capital preservation first — pursuit of consistent, risk-adjusted returns across market cycles.</p>
+          </div>
+          <div class="rounded-xl bg-gradient-to-b from-white/5 to-white/3 p-6 fade-in" data-animate>
+            <h3 class="text-lg font-semibold text-white">Security</h3>
+            <p class="mt-3 text-slate-300 text-sm">Multi-layered custody and regular audits to safeguard client assets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crypto / Markets (with TradingView widgets integrated) -->
+    <section id="crypto" class="bg-slate-800/40 py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-white mb-4 fade-in" data-animate>Markets & Live Prices</h2>
+
+        <!-- TradingView Ticker Tape -->
+        <div class="mb-6 fade-in" data-animate>
+          <div id="tv-ticker" class="rounded-lg overflow-hidden">
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+            {
+              "symbols": [
+                {"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
+                {"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
+                {"proName":"BINANCE:SOLUSDT","title":"Solana"},
+                {"proName":"BINANCE:BNBUSDT","title":"BNB"},
+                {"proName":"NASDAQ:NVDA","title":"NVIDIA"}
+              ],
+              "colorTheme":"dark",
+              "isTransparent":true,
+              "displayMode":"adaptive"
+            }
+            </script>
+          </div>
+        </div>
+
+        <!-- CoinGecko dynamic cards -->
+        <div id="crypto-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-10 fade-in" data-animate>
+          <div class="col-span-full text-slate-400 text-sm">Loading market data…</div>
+        </div>
+
+        <!-- TradingView: Symbol Overview -->
+        <div class="rounded-xl overflow-hidden mb-10 fade-in" data-animate>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+          {
+            "symbols": [["BITSTAMP:BTCUSD|1D"]],
+            "chartType": "area",
+            "colorTheme": "dark",
+            "isTransparent": false,
+            "autosize": true
+          }
+          </script>
+        </div>
+
+        <!-- TradingView: Screener -->
+        <div class="rounded-xl overflow-hidden mb-10 fade-in" data-animate>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+          {
+            "width": "100%",
+            "height": 450,
+            "defaultColumn": "overview",
+            "screener_type": "crypto_mkt",
+            "displayCurrency": "USD",
+            "colorTheme": "dark",
+            "locale": "en"
+          }
+          </script>
+        </div>
+
+        <!-- TradingView: Timeline -->
+        <div class="rounded-xl overflow-hidden fade-in" data-animate>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+          {
+            "feedMode":"all_symbols",
+            "isTransparent":false,
+            "displayMode":"adaptive",
+            "colorTheme":"dark",
+            "locale":"en"
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section id="plans" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl font-bold text-white text-center">Available Investment Plans</h2>
+      <p class="text-center text-slate-300 mt-3 max-w-2xl mx-auto">Choose a plan that matches your goals — from starters to VIP institutional tiers.</p>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-xl bg-white/5 p-6 flex flex-col items-start gap-4 fade-in" data-animate>
+          <h3 class="text-lg font-semibold text-white">Starter</h3>
+          <div class="text-3xl font-bold text-white">$1,000</div>
+          <p class="text-slate-300">Min: $1,000 • Max: $10,000 • 3% referral</p>
+          <a href="#contact" class="mt-auto w-full inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Purchase</a>
+        </div>
+
+        <div class="rounded-xl bg-white/5 p-6 flex flex-col items-start gap-4 fade-in" data-animate>
+          <h3 class="text-lg font-semibold text-white">Premium</h3>
+          <div class="text-3xl font-bold text-white">$3,000</div>
+          <p class="text-slate-300">Min: $3,000 • Max: $25,000 • 5% referral</p>
+          <a href="#contact" class="mt-auto w-full inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Purchase</a>
+        </div>
+
+        <div class="rounded-xl bg-white/5 p-6 flex flex-col items-start gap-4 fade-in" data-animate>
+          <h3 class="text-lg font-semibold text-white">Deluxe</h3>
+          <div class="text-3xl font-bold text-white">$5,000</div>
+          <p class="text-slate-300">Min: $5,000 • Max: $50,000 • 20% referral</p>
+          <a href="#contact" class="mt-auto w-full inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Purchase</a>
+        </div>
+
+        <div class="rounded-xl bg-white/5 p-6 flex flex-col items-start gap-4 fade-in" data-animate>
+          <h3 class="text-lg font-semibold text-white">VIP</h3>
+          <div class="text-3xl font-bold text-white">$10,000</div>
+          <p class="text-slate-300">Tailored VIP services, high-performance desks & priority support</p>
+          <a href="#contact" class="mt-auto w-full inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl font-bold text-white text-center">What clients say</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="rounded-xl bg-gradient-to-b from-white/5 to-white/3 p-6 fade-in" data-animate>
+          <p class="text-slate-200">"Fast withdrawals and expert support — returns were steady and safer than expected."</p>
+          <footer class="mt-4 text-sm text-slate-400">— Tyrese Van</footer>
+        </blockquote>
+
+        <blockquote class="rounded-xl bg-gradient-to-b from-white/5 to-white/3 p-6 fade-in" data-animate>
+          <p class="text-slate-200">"Straightforward platform and reliable execution. Highly recommended."</p>
+          <footer class="mt-4 text-sm text-slate-400">— Perry Fred</footer>
+        </blockquote>
+
+        <blockquote class="rounded-xl bg-gradient-to-b from-white/5 to-white/3 p-6 fade-in" data-animate>
+          <p class="text-slate-200">"Professional team and timely payouts — modern investment experience."</p>
+          <footer class="mt-4 text-sm text-slate-400">— Garry Lenon</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-crestNavy mt-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <img src="./logo.jpg" alt="Crestpoint Capital" class="h-12 w-auto rounded-full border border-slate-700/40 mb-3" />
+            <p class="text-slate-200">Crestpoint Capital — institutional-grade investing for modern portfolios.</p>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-3 text-slate-100">Contact</h3>
+            <p>Email: <a href="mailto:hello@crestpoint.example" class="text-slate-100 underline">hello@crestpoint.example</a></p>
+            <p class="mt-2">Phone: <a href="tel:+1234567890" class="text-slate-100 underline">+1 (571) 676-9894</a></p>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-3 text-slate-100">Open Account</h3>
+            <p class="text-slate-300 text-sm mb-3">Ready to begin? Join today for tailored strategies and expert management.</p>
+            <a href="#" class="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-crestNavy to-crestDeep px-4 py-2 text-sm font-semibold text-white">Get Started</a>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/5 pt-6 text-sm text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p>© <span id="year"></span> Crestpoint Capital. All rights reserved.</p>
+          <div class="flex gap-3">
+            <a href="#" class="hover:text-white">Privacy</a>
+            <a href="#" class="hover:text-white">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Scripts -->
+  <script>
+    // mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    navToggle?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // CoinGecko fetch for crypto cards
+    (async function loadCrypto() {
+      const grid = document.getElementById('crypto-grid');
+      if (!grid) return;
+      try {
+        const resp = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=8&page=1&sparkline=false', { cache: "no-store" });
+        const coins = await resp.json();
+        grid.innerHTML = coins.map(c => `
+          <div class="rounded-lg bg-slate-800/60 p-4 flex items-center gap-4">
+            <img src="${c.image}" alt="${c.name}" class="h-10 w-10 rounded-full" />
+            <div class="flex-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <div class="font-medium text-white">${c.name}</div>
+                  <div class="text-xs text-slate-400">${c.symbol.toUpperCase()}</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-semibold text-white">$${c.current_price.toLocaleString()}</div>
+                  <div class="text-xs ${c.price_change_percentage_24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${c.price_change_percentage_24h.toFixed(2)}%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        grid.innerHTML = '<div class="col-span-full text-slate-400">Could not load market data (CORS or network). Showing demo values.</div>';
+        const demo = [
+          {name:'Bitcoin',symbol:'BTC',price:'34,950',chg:'+1.2%'},
+          {name:'Ethereum',symbol:'ETH',price:'1,950',chg:'-0.5%'},
+          {name:'Solana',symbol:'SOL',price:'98',chg:'+2.1%'},
+          {name:'BNB',symbol:'BNB',price:'315',chg:'-0.4%'},
+        ];
+        grid.innerHTML = demo.map(d => `
+          <div class="rounded-lg bg-slate-800/60 p-4 flex items-center gap-4">
+            <div class="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center text-slate-200 font-semibold">${d.symbol.charAt(0)}</div>
+            <div class="flex-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <div class="font-medium text-white">${d.name}</div>
+                  <div class="text-xs text-slate-400">${d.symbol}</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-semibold text-white">$${d.price}</div>
+                  <div class="text-xs text-emerald-400">${d.chg}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    })();
+
+    // IntersectionObserver: fade-in animations for elements with [data-animate]
+    (function animateOnScroll() {
+      const opts = { threshold: 0.12 };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            // optionally unobserve to run once
+            io.unobserve(e.target);
+          }
+        });
+      }, opts);
+      document.querySelectorAll('[data-animate]').forEach(el => {
+        el.classList.add('fade-in');
+        io.observe(el);
+      });
+    })();
+    let progress = 0;
+const text = document.getElementById("progress-text");
+const circle = document.getElementById("progress-circle");
+const preloader = document.getElementById("preloader");
+
+const circumference = 2 * Math.PI * 45;
+
+const interval = setInterval(() => {
+  progress++;
+  text.textContent = progress + "%";
+  const offset = circumference - (progress / 100) * circumference;
+  circle.style.strokeDashoffset = offset;
+
+  if (progress >= 100) {
+    clearInterval(interval);
+    preloader.classList.add("opacity-0");
+    setTimeout(() => preloader.style.display = "none", 800);
+  }
+}, 30);
+  </script>
+</body>
+</html>
